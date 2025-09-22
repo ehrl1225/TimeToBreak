@@ -1,6 +1,6 @@
 from PyQt6.QtWidgets import QMainWindow
 
-from gui.BreakReminder import BreakReminder
+from .BreakReminder import BreakReminder
 
 
 class MainWindow(QMainWindow):

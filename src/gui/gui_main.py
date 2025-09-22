@@ -1,7 +1,7 @@
 from PyQt6.QtWidgets import QApplication
 import sys
 
-from gui.MainWindow import MainWindow
+from .MainWindow import MainWindow
 
 
 def start_gui():

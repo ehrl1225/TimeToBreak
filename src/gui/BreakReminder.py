@@ -7,6 +7,9 @@ from PyQt6.QtCore import QUrl
 class BreakReminder(QWidget):
     def __init__(self):
         super().__init__()
+        self.initUI()
+
+    def initUI(self):
         self.setWindowTitle("쉬는 시간 알림기")
         self.setGeometry(100, 100, 300, 100)
 
@@ -40,9 +43,11 @@ class BreakReminder(QWidget):
             self.label.setText("오늘의 알림이 모두 끝났습니다.")
 
     def trigger_alert(self):
-        now = QTime.currentTime()
-        self.label.setText(f"{now.toString('hh:mm')} - 쉬는 시간입니다! 🧘‍♀️")
+        self.label.setText(f" 쉬는 시간입니다! 🧘‍♀️")
         self.sound.play()
+        QTimer.singleShot(10 * 60 * 1000, self.end_break_alert)
+
+    def end_break_alert(self):
         self.schedule_next_alert()
 
 if __name__ == "__main__":
